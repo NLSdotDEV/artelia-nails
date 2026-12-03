@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  serverExternalPackages: [
+    "@mikro-orm/core",
+    "@mikro-orm/sql",
+    "@mikro-orm/sqlite",
+    "better-sqlite3",
+  ],
   turbopack: {
     rules: {
       "*.css": {
