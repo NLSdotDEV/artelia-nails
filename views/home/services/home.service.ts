@@ -302,8 +302,8 @@ export function getHomePageData(): HomePageData {
         },
       ],
       instagramCta: {
-        label: "Voir Plus sur Instagram @Artelia.Daloa",
-        href: "https://instagram.com",
+        label: "Découvrir Toute la Galerie",
+        href: "/galerie",
       },
     },
     bannerCta: {

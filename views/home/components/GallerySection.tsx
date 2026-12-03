@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { HomePageData } from "../services/home.service";
 
 interface GallerySectionProps {
@@ -44,11 +45,9 @@ export function GallerySection({ gallery }: GallerySectionProps) {
       </div>
 
       <div className="mt-12 sm:mt-14 flex justify-center">
-        <a
+        <Link
           className="group flex items-center gap-3"
           href={gallery.instagramCta.href}
-          target="_blank"
-          rel="noopener noreferrer"
         >
           <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-bordeaux flex items-center justify-center relative transition-all duration-300 group-hover:bg-bordeaux shrink-0">
             <span className="w-2 h-2 rounded-full bg-bordeaux group-hover:bg-white" />
@@ -57,7 +56,7 @@ export function GallerySection({ gallery }: GallerySectionProps) {
           <span className="font-cinzel text-xs uppercase tracking-[0.2em] sm:tracking-[0.25em] font-bold text-bordeaux">
             {gallery.instagramCta.label}
           </span>
-        </a>
+        </Link>
       </div>
     </section>
   );

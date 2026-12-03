@@ -1,7 +1,7 @@
-import type { HomePageData } from "../services/home.service";
+import type { WhatsAppConciergeData } from "@/services/site/site.service";
 
 interface FloatingWhatsAppConciergeProps {
-  concierge: HomePageData["concierge"];
+  concierge: WhatsAppConciergeData;
 }
 
 export function FloatingWhatsAppConcierge({

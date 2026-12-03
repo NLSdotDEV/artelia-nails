@@ -1,10 +1,11 @@
-import type { HomePageData } from "../services/home.service";
+import Link from "next/link";
+import type { SiteFooterData } from "@/services/site/site.service";
 
-interface HomeFooterProps {
-  footer: HomePageData["footer"];
+interface SiteFooterProps {
+  footer: SiteFooterData;
 }
 
-export function HomeFooter({ footer }: HomeFooterProps) {
+export function SiteFooter({ footer }: SiteFooterProps) {
   return (
     <footer
       className="bg-footer-bordeaux text-blush-base pt-14 sm:pt-16 pb-10 sm:pb-12 border-t border-bordeaux-dark"
@@ -54,12 +55,12 @@ export function HomeFooter({ footer }: HomeFooterProps) {
             <ul className="text-xs space-y-2.5 text-white/80">
               {footer.navLinks.map((link) => (
                 <li key={link.label}>
-                  <a
+                  <Link
                     className="hover:text-white transition-colors"
                     href={link.href}
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -1,0 +1,105 @@
+export interface SiteLinkAction {
+  label: string;
+  href: string;
+}
+
+export interface SiteOpeningHourItem {
+  days: string;
+  hours: string;
+  isClosed?: boolean;
+}
+
+export interface SiteHeaderData {
+  brand: string;
+  subtitle: string;
+  navLinks: SiteLinkAction[];
+  cta: SiteLinkAction;
+}
+
+export interface SiteFooterData {
+  brand: string;
+  description: string;
+  addressLines: string[];
+  hoursTitle: string;
+  hours: SiteOpeningHourItem[];
+  navTitle: string;
+  navLinks: SiteLinkAction[];
+  conciergeTitle: string;
+  conciergeDescription: string;
+  phoneLabel: string;
+  phoneHref: string;
+  email: string;
+  copyright: string;
+  legalLinks: SiteLinkAction[];
+}
+
+export interface WhatsAppConciergeData {
+  ariaLabel: string;
+  label: string;
+  href: string;
+}
+
+export interface SiteChromeData {
+  header: SiteHeaderData;
+  footer: SiteFooterData;
+  concierge: WhatsAppConciergeData;
+}
+
+export const WHATSAPP_BASE = "https://wa.me/2250700000000";
+
+export function getSiteChromeData(): SiteChromeData {
+  return {
+    header: {
+      brand: "Artélia",
+      subtitle: "Nail’s Beauty • Daloa",
+      navLinks: [
+        { label: "Accueil", href: "/#accueil" },
+        { label: "L'Atelier", href: "/#atelier" },
+        { label: "Prestations", href: "/#prestations" },
+        { label: "Galerie", href: "/galerie" },
+        { label: "Contact", href: "/#contact" },
+      ],
+      cta: {
+        label: "Réserver un soin",
+        href: `${WHATSAPP_BASE}?text=Bonjour%20Artélia,%20je%20souhaite%20prendre%20rendez-vous`,
+      },
+    },
+    footer: {
+      brand: "Artélia",
+      description:
+        "Salon d'onglerie d'excellence & soins haut de gamme à Daloa. Une adresse confidentielle dédiée aux mains d'exception.",
+      addressLines: ["Daloa, Côte d'Ivoire"],
+      hoursTitle: "Heures d'Ouverture",
+      hours: [
+        { days: "Mardi - Vendredi :", hours: "09h00 - 19h30" },
+        { days: "Samedi :", hours: "09h00 - 20h00" },
+        { days: "Dimanche (VIP) :", hours: "11h00 - 18h00" },
+        { days: "Lundi :", hours: "Fermé", isClosed: true },
+      ],
+      navTitle: "Navigation",
+      navLinks: [
+        { label: "Accueil", href: "/#accueil" },
+        { label: "Carte des Soins & Tarifs", href: "/#prestations" },
+        { label: "Galerie Complète", href: "/galerie" },
+        { label: "Protocole Médical de Stérilisation", href: "/#atelier" },
+      ],
+      conciergeTitle: "Conciergerie Privée",
+      conciergeDescription:
+        "Pour des privatisations, mariages ou rendez-vous à domicile :",
+      phoneLabel: "+225 07 00 00 00 00",
+      phoneHref: "tel:+2250700000000",
+      email: "contact@artelia-nails.ci",
+      copyright: "© 2024 Artélia Nail's Beauty Daloa. Tous droits réservés.",
+      legalLinks: [
+        { label: "Mentions Légales", href: "#" },
+        { label: "Confidentialité", href: "#" },
+        { label: "CGV Soins", href: "#" },
+      ],
+    },
+    concierge: {
+      ariaLabel: "Contacter la conciergerie WhatsApp",
+      label: "Concierge WhatsApp",
+      href: `${WHATSAPP_BASE}?text=Bonjour%20Artélia,%20je%20souhaite%20réserver%20une%20séance%20manucure`,
+    },
+  };
+}
