@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   title:
     "Artélia Nail's Beauty • Haute Manucure & Soins d'Exception | Daloa",
   description:
-    "Niché au cœur de Daloa, notre atelier célèbre l’élégance ivoirienne alliée à la rigueur des protocoles russes.",
+    "Niché au cœur de Daloa, notre atelier célèbre l’élégance et la haute précision des soins d’onglerie.",
 };
 
 export const viewport: Viewport = {

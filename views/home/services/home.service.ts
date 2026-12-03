@@ -136,7 +136,7 @@ export function getHomePageData(): HomePageData {
       },
     },
     hero: {
-      eyebrowNotice: "Formules Véganes & Manucure Russe • Daloa",
+      eyebrowNotice: "Formules Véganes & Haute Manucure • Daloa",
       accentImage: {
         src: "https://lh3.googleusercontent.com/aida-public/AB6AXuDR3Q4QosdVKHp3cO1OFSsZ4YC6CB9tmxr-ahQXsWzt2iDwbJ1CVYL0EOkQ2A1MUifzb6ZuiiF31qgpO5gO7TPu4C9qDi9yd29FLE7UCm6_lgkx5kXjqhb0svMYm-DrWg8TnK-G2idiH25LqzQy5Z7OFTCF82_cz8F2hhjgH4Jo9rCLkqB4_0IJ6xvfIZ2RFAvyxKlTGgX_-mFRV5Qm5ZE2p8gKG42SRLALAz2ZgW0",
         alt: "Détail manucure nude poudrée",
@@ -166,10 +166,10 @@ export function getHomePageData(): HomePageData {
       eyebrow: "À Propos d'Artélia",
       title: "Une Beauté Haute Couture Accessible & Raffinée",
       description:
-        "Niché au cœur de Daloa, notre atelier célèbre l’élégance ivoirienne alliée à la rigueur des protocoles russes. Chaque pose est une pièce unique réalisée avec des gels premium et une stérilisation de grade médical certifiée.",
+        "Niché au cœur de Daloa, notre atelier célèbre l’élégance et la haute précision des soins d’onglerie. Chaque pose est une pièce unique réalisée avec des gels premium et une stérilisation de grade médical certifiée.",
       badgePercent: "100%",
       badgeTitle: "Stérilisation Autoclave",
-      badgeSubtitle: "Normes Hospitalières Européennes",
+      badgeSubtitle: "Normes Hospitalières Certifiées",
       leftTiles: [
         {
           id: "tile-left-1",
@@ -206,17 +206,17 @@ export function getHomePageData(): HomePageData {
         "Des rituels précis, indolores et durables jusqu'à 5 semaines",
       items: [
         {
-          id: "manucure-russe-signature",
+          id: "manucure-signature",
           src: "https://lh3.googleusercontent.com/aida-public/AB6AXuAphIuMdxqrGxOd1CDEcrq4qijKx0DWZfBX7N8GnkM7Cv05rFTffvy259uC1aH-x6fGMKLzt13CU11UD7aFTfzcFxhKfQW3M5_sGWR1M7JGelPOUg5Hu802TChPAZXozukmqTFRvgr_aAe2WRLeyykwxd3e4c2Awbk0n-wEnm-BfWpwno-n1PSh9WQDPGlrpZHJ7b48tp0oqiG4thUUTdXuAAv3KdpD3O80qhqS-Wo",
-          alt: "Manucure Russe Signature",
+          alt: "Manucure Signature Artélia",
           tag: "Best-Seller",
           tagTone: "bordeaux",
-          title: "Manucure Russe Signature",
+          title: "Manucure Signature Artélia",
           description:
             "Nettoyage profond des cuticules à l’embout diamant, gainage kératine et couleur sous la cuticule.",
           duration: "Durée: 1h45",
           price: "45 000 FCFA",
-          bookingHref: `${WHATSAPP_BASE}?text=Bonjour,%20je%20souhaite%20réserver%20la%20Manucure%20Russe%20Signature`,
+          bookingHref: `${WHATSAPP_BASE}?text=Bonjour,%20je%20souhaite%20réserver%20la%20Manucure%20Signature%20Artélia`,
         },
         {
           id: "pose-gel-nail-art-3d",
@@ -239,7 +239,7 @@ export function getHomePageData(): HomePageData {
           tagTone: "soft",
           title: "Pédicure Spa & Soin Éclat",
           description:
-            "Bain relaxant aux pétales, gommage sel de Guérande, soin des talons râpe médicale et pose semi-permanent.",
+            "Bain relaxant aux pétales, gommage aux sels minéraux, soin des talons râpe médicale et pose semi-permanent.",
           duration: "Durée: 1h30",
           price: "35 000 FCFA",
           bookingHref: `${WHATSAPP_BASE}?text=Bonjour,%20je%20souhaite%20réserver%20la%20Pédicure%20Spa%20%26%20Soin%20Éclat`,
@@ -358,7 +358,7 @@ export function getHomePageData(): HomePageData {
     footer: {
       brand: "Artélia",
       description:
-        "Salon d'onglerie d'excellence & soins russes haut de gamme. Une adresse confidentielle dédiée aux mains d'exception.",
+        "Salon d'onglerie d'excellence & soins haut de gamme à Daloa. Une adresse confidentielle dédiée aux mains d'exception.",
       addressLines: ["Daloa, Côte d'Ivoire"],
       hoursTitle: "Heures d'Ouverture",
       hours: [
