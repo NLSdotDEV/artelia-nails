@@ -1,4 +1,4 @@
-import { WHATSAPP_BASE } from "@/services/site/site.service";
+import { WHATSAPP_URL } from "@/services/site/site.service";
 
 export interface GalerieLookItem {
   id: string;
@@ -123,7 +123,7 @@ export function getGaleriePageData(): GaleriePageData {
         "Partagez votre création préférée avec nos Nail Artists et réservez votre séance sur-mesure à Daloa.",
       primaryCta: {
         label: "Réserver sur WhatsApp",
-        href: `${WHATSAPP_BASE}?text=Bonjour%20Artélia,%20j'ai%20repéré%20une%20création%20dans%20la%20galerie%20et%20je%20souhaite%20réserver`,
+        href: WHATSAPP_URL,
       },
       secondaryCta: {
         label: "Voir Nos Prestations",

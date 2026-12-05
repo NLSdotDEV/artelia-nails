@@ -1,4 +1,4 @@
-import { WHATSAPP_BASE } from "@/services/site/site.service";
+import { WHATSAPP_URL } from "@/services/site/site.service";
 
 export interface ImageAsset {
   src: string;
@@ -88,7 +88,8 @@ export interface HomePageData {
 export function getHomePageData(): HomePageData {
   return {
     hero: {
-      eyebrowNotice: "Formules Véganes & Haute Manucure • Daloa",
+      eyebrowNotice:
+        "Formules Véganes & Haute Manucure • Balouzon Séminaire, Daloa",
       accentImage: {
         src: "/assets/glossy-nude-almond.jpeg",
         alt: "Manucure amande nude ultra brillante",
@@ -168,7 +169,7 @@ export function getHomePageData(): HomePageData {
             "Nettoyage profond des cuticules à l’embout diamant, gainage kératine et couleur sous la cuticule.",
           duration: "Durée: 1h45",
           price: "45 000 FCFA",
-          bookingHref: `${WHATSAPP_BASE}?text=Bonjour,%20je%20souhaite%20réserver%20la%20Manucure%20Signature%20Artélia`,
+          bookingHref: WHATSAPP_URL,
         },
         {
           id: "pose-gel-nail-art-3d",
@@ -181,7 +182,7 @@ export function getHomePageData(): HomePageData {
             "Extensions chablons sans capsules, design nacré, bijoux d'ongles, dorures et reliefs artistiques.",
           duration: "Durée: 2h30",
           price: "65 000 FCFA",
-          bookingHref: `${WHATSAPP_BASE}?text=Bonjour,%20je%20souhaite%20réserver%20la%20Pose%20Gel%20%26%20Nail%20Art%203D`,
+          bookingHref: WHATSAPP_URL,
         },
         {
           id: "pedicure-spa-eclat",
@@ -194,7 +195,7 @@ export function getHomePageData(): HomePageData {
             "Bain relaxant aux pétales, gommage aux sels minéraux, soin des talons râpe médicale et pose semi-permanent.",
           duration: "Durée: 1h30",
           price: "35 000 FCFA",
-          bookingHref: `${WHATSAPP_BASE}?text=Bonjour,%20je%20souhaite%20réserver%20la%20Pédicure%20Spa%20%26%20Soin%20Éclat`,
+          bookingHref: WHATSAPP_URL,
         },
         {
           id: "gainage-chrome-glazed",
@@ -207,7 +208,7 @@ export function getHomePageData(): HomePageData {
             "Soin fortifiant structurel pour ongles naturels, finition poudre de nacre chromée façon donut glaze.",
           duration: "Durée: 1h15",
           price: "40 000 FCFA",
-          bookingHref: `${WHATSAPP_BASE}?text=Bonjour,%20je%20souhaite%20réserver%20le%20Gainage%20%26%20Chrome%20Glazed`,
+          bookingHref: WHATSAPP_URL,
         },
       ],
     },
@@ -303,7 +304,7 @@ export function getHomePageData(): HomePageData {
       availabilityLabel: "Prochain créneau : Demain à 14h30",
       bookingCta: {
         label: "Prendre Rendez-vous en Ligne",
-        href: `${WHATSAPP_BASE}?text=Bonjour%20Artélia,%20je%20souhaite%20réserver%20une%20séance%20manucure`,
+        href: WHATSAPP_URL,
       },
       paymentMethodsNote: "Paiements acceptés : Wave, Orange Money & Espèces",
     },

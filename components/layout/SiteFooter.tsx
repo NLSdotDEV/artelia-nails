@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MapPin } from "lucide-react";
 import type { SiteFooterData } from "@/services/site/site.service";
 
 interface SiteFooterProps {
@@ -20,10 +21,19 @@ export function SiteFooter({ footer }: SiteFooterProps) {
             <p className="text-xs text-white/70 leading-relaxed mb-4">
               {footer.description}
             </p>
-            <address className="not-italic text-xs text-white/80 space-y-1">
+            <address className="not-italic text-xs text-white/80 space-y-1.5">
               {footer.addressLines.map((line) => (
                 <p key={line}>{line}</p>
               ))}
+              <a
+                href={footer.mapsLink.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[11px] text-gold-seal hover:text-white transition-colors pt-1"
+              >
+                <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+                <span>{footer.mapsLink.label}</span>
+              </a>
             </address>
           </div>
 

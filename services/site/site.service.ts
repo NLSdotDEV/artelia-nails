@@ -20,6 +20,7 @@ export interface SiteFooterData {
   brand: string;
   description: string;
   addressLines: string[];
+  mapsLink: SiteLinkAction;
   hoursTitle: string;
   hours: SiteOpeningHourItem[];
   navTitle: string;
@@ -45,7 +46,7 @@ export interface SiteChromeData {
   concierge: WhatsAppConciergeData;
 }
 
-export const WHATSAPP_BASE = "https://wa.me/2250700000000";
+export const WHATSAPP_URL = "https://wa.me/message/TRYC5TWJEAXTD1";
 
 export function getSiteChromeData(): SiteChromeData {
   return {
@@ -61,14 +62,18 @@ export function getSiteChromeData(): SiteChromeData {
       ],
       cta: {
         label: "Réserver un soin",
-        href: `${WHATSAPP_BASE}?text=Bonjour%20Artélia,%20je%20souhaite%20prendre%20rendez-vous`,
+        href: WHATSAPP_URL,
       },
     },
     footer: {
       brand: "Artélia",
       description:
         "Salon d'onglerie d'excellence & soins haut de gamme à Daloa. Une adresse confidentielle dédiée aux mains d'exception.",
-      addressLines: ["Daloa, Côte d'Ivoire"],
+      addressLines: ["Balouzon Séminaire, Daloa", "Côte d'Ivoire"],
+      mapsLink: {
+        label: "6.8985° N, 6.4127° W • Google Maps",
+        href: "https://www.google.com/maps?q=6.8985,-6.4127",
+      },
       hoursTitle: "Heures d'Ouverture",
       hours: [
         { days: "Mardi - Vendredi :", hours: "09h00 - 19h30" },
@@ -99,7 +104,7 @@ export function getSiteChromeData(): SiteChromeData {
     concierge: {
       ariaLabel: "Contacter la conciergerie WhatsApp",
       label: "Concierge WhatsApp",
-      href: `${WHATSAPP_BASE}?text=Bonjour%20Artélia,%20je%20souhaite%20réserver%20une%20séance%20manucure`,
+      href: WHATSAPP_URL,
     },
   };
 }
