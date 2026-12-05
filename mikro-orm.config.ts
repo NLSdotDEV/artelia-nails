@@ -3,8 +3,9 @@ import { entities } from "./entities";
 
 const connectionUrl =
   process.env.DATABASE_URL ??
-  process.env.POSTGRES_URL_NON_POOLING ??
   process.env.POSTGRES_URL ??
+  process.env.POSTGRES_PRISMA_URL ??
+  process.env.POSTGRES_URL_NON_POOLING ??
   "postgresql://postgres:postgres@localhost:5432/artelia_nails";
 
 const usesRemoteSsl =
@@ -17,6 +18,11 @@ export default defineConfig({
   entities,
   discovery: {
     warnWhenNoEntities: false,
+  },
+  pool: {
+    min: 0,
+    max: 1,
+    idleTimeoutMillis: 10000,
   },
   driverOptions: usesRemoteSsl
     ? {

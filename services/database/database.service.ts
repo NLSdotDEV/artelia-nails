@@ -9,14 +9,17 @@ const globalForOrm = globalThis as unknown as {
 export function isDatabaseConfigured(): boolean {
   return Boolean(
     process.env.DATABASE_URL ||
-      process.env.POSTGRES_URL_NON_POOLING ||
-      process.env.POSTGRES_URL
+      process.env.POSTGRES_URL ||
+      process.env.POSTGRES_PRISMA_URL ||
+      process.env.POSTGRES_URL_NON_POOLING
   );
 }
 
 async function initOrm(): Promise<MikroORM> {
   const orm = await MikroORM.init(config);
-  await orm.schema.update({ safe: true });
+  if (process.env.NODE_ENV !== "production") {
+    await orm.schema.update({ safe: true });
+  }
   return orm;
 }
 
