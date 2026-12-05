@@ -10,9 +10,11 @@ export function GalerieCtaBanner({ ctaBanner }: GalerieCtaBannerProps) {
   return (
     <section className="bg-cream-soft/80 border-t border-[#EADBDB] py-16 sm:py-20 px-5 sm:px-8 lg:px-16 text-center">
       <div className="max-w-2xl mx-auto">
-        <span className="text-xs font-bold uppercase tracking-[0.3em] text-rose-vibrant block mb-3">
-          {ctaBanner.eyebrow}
-        </span>
+        {ctaBanner.eyebrow && (
+          <span className="text-xs font-bold uppercase tracking-[0.3em] text-rose-vibrant block mb-3">
+            {ctaBanner.eyebrow}
+          </span>
+        )}
         <h2 className="font-cinzel text-2xl sm:text-4xl font-bold text-bordeaux uppercase tracking-tight">
           {ctaBanner.title}
         </h2>

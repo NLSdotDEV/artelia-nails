@@ -85,7 +85,11 @@ export function SiteFooter({ footer }: SiteFooterProps) {
             </p>
             <a
               className="block font-cinzel text-sm text-white font-bold hover:text-gold-seal transition-colors mb-1"
-              href={footer.phoneHref}
+              href={
+                footer.phoneLabel.replace(/[^\d+]/g, "")
+                  ? `tel:${footer.phoneLabel.replace(/[^\d+]/g, "")}`
+                  : footer.phoneHref
+              }
             >
               {footer.phoneLabel}
             </a>

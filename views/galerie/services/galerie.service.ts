@@ -56,7 +56,7 @@ export function buildGaleriePageData(
 
   return {
     hero: {
-      eyebrow: "Le Portfolio Artélia • Daloa",
+      eyebrow: "",
       title: "Galerie de ",
       italicAccent: "Créations",
       description:
@@ -65,7 +65,7 @@ export function buildGaleriePageData(
     },
     looks,
     ctaBanner: {
-      eyebrow: "Atelier Privé • Daloa",
+      eyebrow: "",
       title: "Un Look Vous Inspire ?",
       description:
         "Partagez votre création préférée avec nos Nail Artists et réservez votre séance sur-mesure à Daloa.",

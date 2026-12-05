@@ -12,6 +12,7 @@ import type {
   SiteSettingsRecord,
 } from "@/services/content/site-content.service";
 import { GalleryManager } from "./GalleryManager";
+import { PasswordManager } from "./PasswordManager";
 import { ServicesManager } from "./ServicesManager";
 import { SiteSettingsManager } from "./SiteSettingsManager";
 
@@ -135,7 +136,10 @@ export function DashboardShell({
           <ServicesManager initialItems={serviceItems} />
         )}
         {activeTab === "settings" && (
-          <SiteSettingsManager initialSettings={siteSettings} />
+          <div className="max-w-3xl space-y-6">
+            <SiteSettingsManager initialSettings={siteSettings} />
+            <PasswordManager />
+          </div>
         )}
       </main>
     </div>

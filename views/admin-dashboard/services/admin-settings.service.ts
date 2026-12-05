@@ -6,6 +6,11 @@ import type { SiteSettingsRecord } from "@/services/content/site-content.service
 
 export type SiteSettingsInput = Partial<Omit<SiteSettingsRecord, "id">>;
 
+function formatTelHref(phoneLabel: string): string {
+  const normalized = phoneLabel.replace(/[^\d+]/g, "");
+  return normalized ? `tel:${normalized}` : "#";
+}
+
 export async function updateSiteSettings(
   input: SiteSettingsInput
 ): Promise<SiteSettingsRecord | null> {
@@ -16,8 +21,6 @@ export async function updateSiteSettings(
 
   if (typeof input.whatsappUrl === "string")
     setting.whatsappUrl = input.whatsappUrl.trim();
-  if (typeof input.availabilityLabel === "string")
-    setting.availabilityLabel = input.availabilityLabel.trim();
   if (typeof input.addressLine1 === "string")
     setting.addressLine1 = input.addressLine1.trim();
   if (typeof input.addressLine2 === "string")
@@ -25,10 +28,11 @@ export async function updateSiteSettings(
   if (typeof input.coordinatesLabel === "string")
     setting.coordinatesLabel = input.coordinatesLabel.trim();
   if (typeof input.mapsUrl === "string") setting.mapsUrl = input.mapsUrl.trim();
-  if (typeof input.phoneLabel === "string")
-    setting.phoneLabel = input.phoneLabel.trim();
-  if (typeof input.phoneHref === "string")
-    setting.phoneHref = input.phoneHref.trim();
+  if (typeof input.phoneLabel === "string") {
+    const trimmedPhone = input.phoneLabel.trim();
+    setting.phoneLabel = trimmedPhone;
+    setting.phoneHref = formatTelHref(trimmedPhone);
+  }
   if (typeof input.email === "string") setting.email = input.email.trim();
   if (typeof input.tueFriHours === "string")
     setting.tueFriHours = input.tueFriHours.trim();

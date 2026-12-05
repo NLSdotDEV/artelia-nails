@@ -12,9 +12,11 @@ export function GalerieHero({ hero }: GalerieHeroProps) {
         className="absolute -top-10 left-1/2 -translate-x-1/2 w-80 h-80 bg-rose-accent/20 rounded-full blur-3xl pointer-events-none -z-10"
         aria-hidden="true"
       />
-      <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.3em] text-rose-vibrant block mb-3">
-        {hero.eyebrow}
-      </span>
+      {hero.eyebrow && (
+        <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.3em] text-rose-vibrant block mb-3">
+          {hero.eyebrow}
+        </span>
+      )}
       <h1 className="font-cinzel text-3xl sm:text-5xl lg:text-6xl font-bold text-bordeaux uppercase tracking-tight leading-tight">
         {hero.title}
         <span className="font-playfair italic font-normal lowercase text-warm-neutral">

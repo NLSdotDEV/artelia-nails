@@ -116,7 +116,7 @@ export function buildSiteChromeData(
       phoneLabel: settings?.phoneLabel ?? "+225 07 00 00 00 00",
       phoneHref: settings?.phoneHref ?? "tel:+2250700000000",
       email: settings?.email ?? "contact@artelia-nails.ci",
-      copyright: "© 2024 Artélia Nail's Beauty Daloa. Tous droits réservés.",
+      copyright: `© ${new Date().getFullYear()} Artélia Nail's Beauty Daloa. Tous droits réservés.`,
       legalLinks: [
         { label: "Mentions Légales", href: "#" },
         { label: "Confidentialité", href: "#" },

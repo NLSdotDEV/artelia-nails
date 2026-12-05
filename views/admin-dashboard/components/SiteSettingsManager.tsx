@@ -51,44 +51,26 @@ export function SiteSettingsManager({
   }
 
   return (
-    <Card className="max-w-3xl bg-white border-rose-accent/25 shadow-luxury rounded-2xl">
+    <Card className="bg-white border-rose-accent/25 shadow-luxury rounded-2xl">
       <CardHeader>
         <CardTitle className="font-cinzel text-lg text-bordeaux uppercase">
-          Paramètres du Salon &amp; Disponibilités
+          Paramètres du Salon
         </CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="setting-availability">
-                Prochain créneau affiché
-              </Label>
-              <Input
-                id="setting-availability"
-                value={settings.availabilityLabel}
-                onChange={(e) =>
-                  setSettings((prev) => ({
-                    ...prev,
-                    availabilityLabel: e.target.value,
-                  }))
-                }
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <Label htmlFor="setting-whatsapp">Lien WhatsApp Business</Label>
-              <Input
-                id="setting-whatsapp"
-                value={settings.whatsappUrl}
-                onChange={(e) =>
-                  setSettings((prev) => ({
-                    ...prev,
-                    whatsappUrl: e.target.value,
-                  }))
-                }
-              />
-            </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="setting-whatsapp">Lien WhatsApp Business</Label>
+            <Input
+              id="setting-whatsapp"
+              value={settings.whatsappUrl}
+              onChange={(e) =>
+                setSettings((prev) => ({
+                  ...prev,
+                  whatsappUrl: e.target.value,
+                }))
+              }
+            />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -150,7 +132,7 @@ export function SiteSettingsManager({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <Label htmlFor="setting-phone">Téléphone</Label>
+              <Label htmlFor="setting-phone">Téléphone (cliquable)</Label>
               <Input
                 id="setting-phone"
                 value={settings.phoneLabel}
@@ -196,7 +178,10 @@ export function SiteSettingsManager({
                 id="setting-sat"
                 value={settings.satHours}
                 onChange={(e) =>
-                  setSettings((prev) => ({ ...prev, satHours: e.target.value }))
+                  setSettings((prev) => ({
+                    ...prev,
+                    satHours: e.target.value,
+                  }))
                 }
               />
             </div>
@@ -207,7 +192,10 @@ export function SiteSettingsManager({
                 id="setting-sun"
                 value={settings.sunHours}
                 onChange={(e) =>
-                  setSettings((prev) => ({ ...prev, sunHours: e.target.value }))
+                  setSettings((prev) => ({
+                    ...prev,
+                    sunHours: e.target.value,
+                  }))
                 }
               />
             </div>
@@ -218,7 +206,10 @@ export function SiteSettingsManager({
                 id="setting-mon"
                 value={settings.monHours}
                 onChange={(e) =>
-                  setSettings((prev) => ({ ...prev, monHours: e.target.value }))
+                  setSettings((prev) => ({
+                    ...prev,
+                    monHours: e.target.value,
+                  }))
                 }
               />
             </div>

@@ -207,9 +207,8 @@ export function buildHomePageData(
     },
     services: {
       eyebrow: "Nos Prestations",
-      title: "Prestations Vedettes",
-      subtitle:
-        "Des rituels précis, indolores et durables jusqu'à 5 semaines",
+      title: "Prestations",
+      subtitle: "Des rituels précis, indolores et durables",
       items: featuredServices,
     },
     gallery: {
@@ -226,7 +225,7 @@ export function buildHomePageData(
       polaroidCards,
       title: "Rejoignez l'Expérience Artélia",
       description:
-        "Prenez rendez-vous dans notre havre de paix à Daloa. Nos créneaux privés sont ouverts du mardi au dimanche avec accueil champagne et douceurs ivoiriennes.",
+        "Prenez rendez-vous dans notre havre de paix à Daloa. Ouvert du mardi au dimanche.",
       availabilityLabel: settings.availabilityLabel,
       bookingCta: {
         label: "Prendre Rendez-vous en Ligne",

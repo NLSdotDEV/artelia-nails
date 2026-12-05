@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/services/ui/utils";
 import type { HomePageData } from "../services/home.service";
@@ -86,20 +85,9 @@ export function BottomBannerCta({ bannerCta }: BottomBannerCtaProps) {
           {bannerCta.title}
         </h2>
 
-        <p className="font-sans text-xs sm:text-sm text-white/90 text-center max-w-2xl mt-4 mb-5 font-light tracking-wide leading-relaxed">
+        <p className="font-sans text-xs sm:text-sm text-white/90 text-center max-w-2xl mt-4 mb-8 font-light tracking-wide leading-relaxed">
           {bannerCta.description}
         </p>
-
-        <Badge
-          variant="outline"
-          className="gap-2 bg-black/20 backdrop-blur-md px-4 py-1.5 rounded-full border-white/25 text-xs text-card-soft font-medium mb-7"
-        >
-          <span
-            className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
-            aria-hidden="true"
-          />
-          <span>{bannerCta.availabilityLabel}</span>
-        </Badge>
 
         <Button
           asChild
