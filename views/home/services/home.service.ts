@@ -1,3 +1,8 @@
+import type {
+  GalleryRecord,
+  ServiceRecord,
+  SiteSettingsRecord,
+} from "@/services/content/site-content.service";
 import { WHATSAPP_URL } from "@/services/site/site.service";
 
 export interface ImageAsset {
@@ -85,11 +90,59 @@ export interface HomePageData {
   };
 }
 
-export function getHomePageData(): HomePageData {
+const POLAROID_TRANSFORMS = [
+  "-rotate-12 translate-y-4",
+  "-rotate-6 translate-y-1",
+  "-rotate-2 -translate-y-2",
+  "rotate-2 -translate-y-2",
+  "rotate-6 translate-y-1",
+  "rotate-12 translate-y-4",
+];
+
+export function buildHomePageData(
+  galleryRecords: GalleryRecord[],
+  serviceRecords: ServiceRecord[],
+  settings: SiteSettingsRecord
+): HomePageData {
+  const whatsappUrl = settings.whatsappUrl || WHATSAPP_URL;
+
+  const galleryPreview: GalleryItem[] = galleryRecords
+    .slice(0, 6)
+    .map((item) => ({
+      id: `gallery-${item.id}`,
+      src: item.imageUrl,
+      alt: item.altText,
+      caption: item.title,
+    }));
+
+  const polaroidCards: PolaroidReelItem[] = galleryRecords
+    .slice(0, 6)
+    .map((item, idx) => ({
+      id: `fan-${item.id}`,
+      src: item.imageUrl,
+      alt: item.altText,
+      transformClass:
+        POLAROID_TRANSFORMS[idx % POLAROID_TRANSFORMS.length] ?? "",
+    }));
+
+  const featuredServices: FeaturedServiceItem[] = serviceRecords.map(
+    (service) => ({
+      id: `service-${service.id}`,
+      src: service.imageUrl,
+      alt: service.altText,
+      tag: service.tag,
+      tagTone: service.tagTone,
+      title: service.title,
+      description: service.description,
+      duration: service.duration,
+      price: service.price,
+      bookingHref: whatsappUrl,
+    })
+  );
+
   return {
     hero: {
-      eyebrowNotice:
-        "Formules Véganes & Haute Manucure • Balouzon Séminaire, Daloa",
+      eyebrowNotice: `Formules Véganes & Haute Manucure • ${settings.addressLine1}`,
       accentImage: {
         src: "/assets/glossy-nude-almond.jpeg",
         alt: "Manucure amande nude ultra brillante",
@@ -157,154 +210,27 @@ export function getHomePageData(): HomePageData {
       title: "Prestations Vedettes",
       subtitle:
         "Des rituels précis, indolores et durables jusqu'à 5 semaines",
-      items: [
-        {
-          id: "manucure-signature",
-          src: "/assets/classic-french-almond.jpeg",
-          alt: "Manucure Signature Artélia",
-          tag: "Best-Seller",
-          tagTone: "bordeaux",
-          title: "Manucure Signature Artélia",
-          description:
-            "Nettoyage profond des cuticules à l’embout diamant, gainage kératine et couleur sous la cuticule.",
-          duration: "Durée: 1h45",
-          price: "45 000 FCFA",
-          bookingHref: WHATSAPP_URL,
-        },
-        {
-          id: "pose-gel-nail-art-3d",
-          src: "/assets/amber-floral-gold-chrome-swirl.jpeg",
-          alt: "Pose Gel Artistique & Nail Art 3D",
-          tag: "Haute Couture",
-          tagTone: "gold",
-          title: "Pose Gel & Nail Art 3D",
-          description:
-            "Extensions chablons sans capsules, design nacré, bijoux d'ongles, dorures et reliefs artistiques.",
-          duration: "Durée: 2h30",
-          price: "65 000 FCFA",
-          bookingHref: WHATSAPP_URL,
-        },
-        {
-          id: "pedicure-spa-eclat",
-          src: "/assets/neon-pink-french-floral-square.jpeg",
-          alt: "Soin Éclat & French Fleurie",
-          tag: "Relaxation",
-          tagTone: "soft",
-          title: "Pédicure Spa & Soin Éclat",
-          description:
-            "Bain relaxant aux pétales, gommage aux sels minéraux, soin des talons râpe médicale et pose semi-permanent.",
-          duration: "Durée: 1h30",
-          price: "35 000 FCFA",
-          bookingHref: WHATSAPP_URL,
-        },
-        {
-          id: "gainage-chrome-glazed",
-          src: "/assets/french-gold-halo-almond.jpeg",
-          alt: "Renfort Gainage & Chrome Doré",
-          tag: "Tendance",
-          tagTone: "rose",
-          title: "Gainage & Chrome Glazed",
-          description:
-            "Soin fortifiant structurel pour ongles naturels, finition poudre de nacre chromée façon donut glaze.",
-          duration: "Durée: 1h15",
-          price: "40 000 FCFA",
-          bookingHref: WHATSAPP_URL,
-        },
-      ],
+      items: featuredServices,
     },
     gallery: {
       eyebrow: "Notre Galerie",
       title: "Notre Galerie de Créations",
       subtitle: "Réalisations exclusives par nos Nail Artists de Daloa",
-      items: [
-        {
-          id: "gallery-1",
-          src: "/assets/amber-floral-gold-chrome-swirl.jpeg",
-          alt: "Nail art vagues dorées et fleurs ambrées",
-          caption: "Relief Or & Fleurs Ambrées",
-        },
-        {
-          id: "gallery-2",
-          src: "/assets/french-square-pink-outline.jpeg",
-          alt: "French manucure carrée avec liseré rose",
-          caption: "French Carrée • Liseré Rose",
-        },
-        {
-          id: "gallery-3",
-          src: "/assets/classic-french-almond.jpeg",
-          alt: "French manucure classique sur forme amande",
-          caption: "French Classique Amande",
-        },
-        {
-          id: "gallery-4",
-          src: "/assets/french-gold-halo-almond.jpeg",
-          alt: "French blanche et contour métallique doré",
-          caption: "French & Halo Doré Sculpté",
-        },
-        {
-          id: "gallery-5",
-          src: "/assets/tortoiseshell-french-gold-studs.jpeg",
-          alt: "Design écaille de tortue et perles dorées",
-          caption: "Écaille de Tortue & Perles d'Or",
-        },
-        {
-          id: "gallery-6",
-          src: "/assets/neon-pink-french-floral-square.jpeg",
-          alt: "French rose vif avec motifs floraux",
-          caption: "French Rose Vif & Fleurs Fines",
-        },
-      ],
+      items: galleryPreview,
       instagramCta: {
         label: "Découvrir Toute la Galerie",
         href: "/galerie",
       },
     },
     bannerCta: {
-      polaroidCards: [
-        {
-          id: "fan-1",
-          src: "/assets/french-square-pink-outline.jpeg",
-          alt: "French carrée liseré rose",
-          transformClass: "-rotate-12 translate-y-4",
-        },
-        {
-          id: "fan-2",
-          src: "/assets/glossy-nude-almond.jpeg",
-          alt: "Manucure nude brillante",
-          transformClass: "-rotate-6 translate-y-1",
-        },
-        {
-          id: "fan-3",
-          src: "/assets/amber-floral-gold-chrome-swirl.jpeg",
-          alt: "Nail art vagues dorées",
-          transformClass: "-rotate-2 -translate-y-2",
-        },
-        {
-          id: "fan-4",
-          src: "/assets/french-gold-halo-almond.jpeg",
-          alt: "French amande halo doré",
-          transformClass: "rotate-2 -translate-y-2",
-        },
-        {
-          id: "fan-5",
-          src: "/assets/tortoiseshell-french-gold-studs.jpeg",
-          alt: "Manucure écaille et dorures",
-          transformClass: "rotate-6 translate-y-1",
-        },
-        {
-          id: "fan-6",
-          src: "/assets/neon-pink-french-floral-square.jpeg",
-          alt: "French rose vif fleurie",
-          transformClass: "rotate-12 translate-y-4",
-        },
-      ],
+      polaroidCards,
       title: "Rejoignez l'Expérience Artélia",
       description:
         "Prenez rendez-vous dans notre havre de paix à Daloa. Nos créneaux privés sont ouverts du mardi au dimanche avec accueil champagne et douceurs ivoiriennes.",
-      availabilityLabel: "Prochain créneau : Demain à 14h30",
+      availabilityLabel: settings.availabilityLabel,
       bookingCta: {
         label: "Prendre Rendez-vous en Ligne",
-        href: WHATSAPP_URL,
+        href: whatsappUrl,
       },
       paymentMethodsNote: "Paiements acceptés : Wave, Orange Money & Espèces",
     },

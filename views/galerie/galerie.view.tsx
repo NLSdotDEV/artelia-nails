@@ -1,15 +1,26 @@
+import { connection } from "next/server";
 import { FloatingWhatsAppConcierge } from "@/components/layout/FloatingWhatsAppConcierge";
 import { MainHeader } from "@/components/layout/MainHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { getSiteChromeData } from "@/services/site/site.service";
+import {
+  getSiteSettings,
+  listGalleryItems,
+} from "@/services/content/site-content.service";
+import { buildSiteChromeData } from "@/services/site/site.service";
 import { GalerieCtaBanner } from "./components/GalerieCtaBanner";
 import { GalerieHero } from "./components/GalerieHero";
 import { ScrollShowcase } from "./components/ScrollShowcase";
-import { getGaleriePageData } from "./services/galerie.service";
+import { buildGaleriePageData } from "./services/galerie.service";
 
-export function GalerieView() {
-  const chrome = getSiteChromeData();
-  const data = getGaleriePageData();
+export async function GalerieView() {
+  await connection();
+  const [galleryItems, settings] = await Promise.all([
+    listGalleryItems(),
+    getSiteSettings(),
+  ]);
+
+  const chrome = buildSiteChromeData(settings);
+  const data = buildGaleriePageData(galleryItems, settings);
 
   return (
     <div className="min-h-screen bg-blush-base text-warm-neutral">

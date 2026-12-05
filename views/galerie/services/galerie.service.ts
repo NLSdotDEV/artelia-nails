@@ -1,3 +1,7 @@
+import type {
+  GalleryRecord,
+  SiteSettingsRecord,
+} from "@/services/content/site-content.service";
 import { WHATSAPP_URL } from "@/services/site/site.service";
 
 export interface GalerieLookItem {
@@ -34,7 +38,22 @@ export interface GaleriePageData {
   };
 }
 
-export function getGaleriePageData(): GaleriePageData {
+export function buildGaleriePageData(
+  galleryRecords: GalleryRecord[],
+  settings: SiteSettingsRecord
+): GaleriePageData {
+  const whatsappUrl = settings.whatsappUrl || WHATSAPP_URL;
+
+  const looks: GalerieLookItem[] = galleryRecords.map((item, idx) => ({
+    id: `look-${item.id}`,
+    indexLabel: String(idx + 1).padStart(2, "0"),
+    title: item.title,
+    category: item.category,
+    description: item.description,
+    src: item.imageUrl,
+    alt: item.altText,
+  }));
+
   return {
     hero: {
       eyebrow: "Le Portfolio Artélia • Daloa",
@@ -44,78 +63,7 @@ export function getGaleriePageData(): GaleriePageData {
         "Faites défiler pour découvrir nos réalisations authentiques en atelier — chaque pose est pensée comme une pièce haute couture.",
       scrollHint: "Défiler pour explorer",
     },
-    looks: [
-      {
-        id: "look-01",
-        indexLabel: "01",
-        title: "Relief Or & Fleurs Ambrées",
-        category: "Haute Couture",
-        description:
-          "Vagues chromées dorées en relief, fleurs ambrées peintes à main levée et perles métalliques sur base nude lactée.",
-        src: "/assets/amber-floral-gold-chrome-swirl.jpeg",
-        alt: "Manucure amande nude ornée de vagues dorées et fleurs ambrées",
-      },
-      {
-        id: "look-02",
-        indexLabel: "02",
-        title: "French & Halo Doré Sculpté",
-        category: "Édition Signature",
-        description:
-          "Pointes blanches nettes sur forme amande rehaussées d’un contour organique en chrome doré.",
-        src: "/assets/french-gold-halo-almond.jpeg",
-        alt: "French manucure amande avec contour doré sculptural",
-      },
-      {
-        id: "look-03",
-        indexLabel: "03",
-        title: "Écaille de Tortue & Perles d'Or",
-        category: "Art Contemporain",
-        description:
-          "Contraste audacieux entre motifs écaille ambrés, traits noirs graphiques et micro-perles d’or.",
-        src: "/assets/tortoiseshell-french-gold-studs.jpeg",
-        alt: "Manucure amande écaille de tortue et perles dorées",
-      },
-      {
-        id: "look-04",
-        indexLabel: "04",
-        title: "French Carrée • Liseré Rose",
-        category: "Minimalisme Chic",
-        description:
-          "Architecture carrée nette à sourire blanc pur souligné d’un fin trait rose poudré.",
-        src: "/assets/french-square-pink-outline.jpeg",
-        alt: "French manucure carrée soulignée d'un fin liseré rose",
-      },
-      {
-        id: "look-05",
-        indexLabel: "05",
-        title: "French Classique Amande",
-        category: "Intemporel",
-        description:
-          "La pureté d’une French manucure blanche sur base rosée translucide et limage amande doux.",
-        src: "/assets/classic-french-almond.jpeg",
-        alt: "French manucure classique sur ongles amande",
-      },
-      {
-        id: "look-06",
-        indexLabel: "06",
-        title: "Nude Lacté Brillance Miroir",
-        category: "Beauté Naturelle",
-        description:
-          "Gainage structuré et teinte nude poudrée à finition miroir pour une élégance sobre au quotidien.",
-        src: "/assets/glossy-nude-almond.jpeg",
-        alt: "Manucure amande nude ultra brillante",
-      },
-      {
-        id: "look-07",
-        indexLabel: "07",
-        title: "French Rose Vif & Fleurs Fines",
-        category: "Tendance",
-        description:
-          "Pointes rose fuchsia vibrantes et délicats motifs floraux dessinés sur ongles courts carrés.",
-        src: "/assets/neon-pink-french-floral-square.jpeg",
-        alt: "French rose vif avec motifs floraux sur ongles carrés",
-      },
-    ],
+    looks,
     ctaBanner: {
       eyebrow: "Atelier Privé • Daloa",
       title: "Un Look Vous Inspire ?",
@@ -123,7 +71,7 @@ export function getGaleriePageData(): GaleriePageData {
         "Partagez votre création préférée avec nos Nail Artists et réservez votre séance sur-mesure à Daloa.",
       primaryCta: {
         label: "Réserver sur WhatsApp",
-        href: WHATSAPP_URL,
+        href: whatsappUrl,
       },
       secondaryCta: {
         label: "Voir Nos Prestations",

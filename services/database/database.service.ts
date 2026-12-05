@@ -1,30 +1,27 @@
 import "server-only";
-import fs from "node:fs";
-import path from "node:path";
-import { MikroORM, type EntityManager } from "@mikro-orm/sqlite";
+import { MikroORM, type EntityManager } from "@mikro-orm/postgresql";
 import config from "@/mikro-orm.config";
 
 const globalForOrm = globalThis as unknown as {
   __mikroOrmPromise?: Promise<MikroORM>;
 };
 
+export function isDatabaseConfigured(): boolean {
+  return Boolean(
+    process.env.DATABASE_URL ||
+      process.env.POSTGRES_URL_NON_POOLING ||
+      process.env.POSTGRES_URL
+  );
+}
+
 async function initOrm(): Promise<MikroORM> {
-  const dbPath = config.dbName;
-  if (dbPath && dbPath !== ":memory:") {
-    fs.mkdirSync(path.dirname(dbPath), { recursive: true });
-  }
-
   const orm = await MikroORM.init(config);
-
-  if (process.env.NODE_ENV !== "production" && config.entities && config.entities.length > 0) {
-    await orm.schema.update();
-  }
-
+  await orm.schema.update({ safe: true });
   return orm;
 }
 
 /**
- * Returns the singleton MikroORM instance (cached across HMR in development).
+ * Returns the singleton MikroORM PostgreSQL instance.
  */
 export async function getOrm(): Promise<MikroORM> {
   if (!globalForOrm.__mikroOrmPromise) {
@@ -38,7 +35,6 @@ export async function getOrm(): Promise<MikroORM> {
 
 /**
  * Returns a forked EntityManager isolated to the current request or server action.
- * Always use `getEm()` instead of accessing `orm.em` directly.
  */
 export async function getEm(): Promise<EntityManager> {
   const orm = await getOrm();

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { GalerieView } from "@/views/galerie/galerie.view";
 
 export const metadata: Metadata = {
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function GaleriePage() {
-  return <GalerieView />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-blush-base" />}>
+      <GalerieView />
+    </Suspense>
+  );
 }

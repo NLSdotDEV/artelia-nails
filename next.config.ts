@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
@@ -10,8 +9,8 @@ const nextConfig: NextConfig = {
   serverExternalPackages: [
     "@mikro-orm/core",
     "@mikro-orm/sql",
-    "@mikro-orm/sqlite",
-    "better-sqlite3",
+    "@mikro-orm/postgresql",
+    "pg",
   ],
   turbopack: {
     rules: {

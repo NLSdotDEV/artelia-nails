@@ -1,3 +1,5 @@
+import type { SiteSettingsRecord } from "@/services/content/site-content.service";
+
 export interface SiteLinkAction {
   label: string;
   href: string;
@@ -48,7 +50,17 @@ export interface SiteChromeData {
 
 export const WHATSAPP_URL = "https://wa.me/message/TRYC5TWJEAXTD1";
 
-export function getSiteChromeData(): SiteChromeData {
+export function buildSiteChromeData(
+  settings?: SiteSettingsRecord
+): SiteChromeData {
+  const whatsappUrl = settings?.whatsappUrl ?? WHATSAPP_URL;
+  const addressLine1 = settings?.addressLine1 ?? "Balouzon Séminaire, Daloa";
+  const addressLine2 = settings?.addressLine2 ?? "Côte d'Ivoire";
+  const coordinatesLabel =
+    settings?.coordinatesLabel ?? "6.8985° N, 6.4127° W • Google Maps";
+  const mapsUrl =
+    settings?.mapsUrl ?? "https://www.google.com/maps?q=6.8985,-6.4127";
+
   return {
     header: {
       brand: "Artélia",
@@ -62,24 +74,34 @@ export function getSiteChromeData(): SiteChromeData {
       ],
       cta: {
         label: "Réserver un soin",
-        href: WHATSAPP_URL,
+        href: whatsappUrl,
       },
     },
     footer: {
       brand: "Artélia",
       description:
         "Salon d'onglerie d'excellence & soins haut de gamme à Daloa. Une adresse confidentielle dédiée aux mains d'exception.",
-      addressLines: ["Balouzon Séminaire, Daloa", "Côte d'Ivoire"],
+      addressLines: [addressLine1, addressLine2],
       mapsLink: {
-        label: "6.8985° N, 6.4127° W • Google Maps",
-        href: "https://www.google.com/maps?q=6.8985,-6.4127",
+        label: coordinatesLabel,
+        href: mapsUrl,
       },
       hoursTitle: "Heures d'Ouverture",
       hours: [
-        { days: "Mardi - Vendredi :", hours: "09h00 - 19h30" },
-        { days: "Samedi :", hours: "09h00 - 20h00" },
-        { days: "Dimanche (VIP) :", hours: "11h00 - 18h00" },
-        { days: "Lundi :", hours: "Fermé", isClosed: true },
+        {
+          days: "Mardi - Vendredi :",
+          hours: settings?.tueFriHours ?? "09h00 - 19h30",
+        },
+        { days: "Samedi :", hours: settings?.satHours ?? "09h00 - 20h00" },
+        {
+          days: "Dimanche (VIP) :",
+          hours: settings?.sunHours ?? "11h00 - 18h00",
+        },
+        {
+          days: "Lundi :",
+          hours: settings?.monHours ?? "Fermé",
+          isClosed: true,
+        },
       ],
       navTitle: "Navigation",
       navLinks: [
@@ -91,9 +113,9 @@ export function getSiteChromeData(): SiteChromeData {
       conciergeTitle: "Conciergerie Privée",
       conciergeDescription:
         "Pour des privatisations, mariages ou rendez-vous à domicile :",
-      phoneLabel: "+225 07 00 00 00 00",
-      phoneHref: "tel:+2250700000000",
-      email: "contact@artelia-nails.ci",
+      phoneLabel: settings?.phoneLabel ?? "+225 07 00 00 00 00",
+      phoneHref: settings?.phoneHref ?? "tel:+2250700000000",
+      email: settings?.email ?? "contact@artelia-nails.ci",
       copyright: "© 2024 Artélia Nail's Beauty Daloa. Tous droits réservés.",
       legalLinks: [
         { label: "Mentions Légales", href: "#" },
@@ -104,7 +126,11 @@ export function getSiteChromeData(): SiteChromeData {
     concierge: {
       ariaLabel: "Contacter la conciergerie WhatsApp",
       label: "Concierge WhatsApp",
-      href: WHATSAPP_URL,
+      href: whatsappUrl,
     },
   };
+}
+
+export function getSiteChromeData(): SiteChromeData {
+  return buildSiteChromeData();
 }
