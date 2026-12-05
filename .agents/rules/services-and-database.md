@@ -5,7 +5,11 @@ globs: "**/services/**/*.ts, **/entities/**/*.ts, **/app/api/**/*.ts, **/mikro-o
 
 # Services, Next.js API & MikroORM Rules
 
-1. **Stop and Ask on Logic/Schema Ambiguity**:
+1. **English Code / French User Messages**:
+   - Write all service names, entity names, table/column names, TypeScript interfaces, JSON payload keys, and code comments in **English**.
+   - Write any user-facing validation or error strings returned to the UI in **French**.
+
+2. **Stop and Ask on Logic/Schema Ambiguity**:
    - If entity fields, types, nullability, uniqueness, relations, validation rules, or API request/response contracts are not explicitly clear, **stop immediately and ask the user** before writing or altering schema/service code.
 
 2. **MikroORM + SQLite Conventions**:

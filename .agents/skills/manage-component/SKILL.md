@@ -23,6 +23,7 @@ Before creating or moving a component, confirm:
 
 ## Step 2: Creating a Component
 
+- Keep all component file names, symbols, props, and comments in **English**, while keeping all rendered UI copy, `aria-label`s, and `alt` text in **French**.
 - Keep components small, pure, and focused on a single responsibility.
 - Default to Server Components; add `"use client"` only on interactive leaf components (forms, modals, toggles, client hooks).
 - **Global component isolation rule**: Files inside root `components/` must **never** import from `@/views/*`. Pass domain callbacks or formatted data via props.

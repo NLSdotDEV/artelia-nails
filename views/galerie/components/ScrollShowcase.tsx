@@ -80,91 +80,112 @@ function AlternatingLookRow({
   );
 }
 
+function animateShowcaseRow(
+  row: HTMLElement,
+  index: number,
+  refreshPriority = 0
+) {
+  const isFromLeft = index % 2 === 0;
+  const card = row.querySelector<HTMLElement>("[data-showcase-card]");
+  const media = row.querySelector<HTMLElement>("[data-showcase-media]");
+  const copy = row.querySelector<HTMLElement>("[data-showcase-copy]");
+
+  if (card) {
+    gsap.fromTo(
+      card,
+      {
+        x: isFromLeft ? -90 : 90,
+        opacity: 0.2,
+        rotate: isFromLeft ? -3 : 3,
+        scale: 0.94,
+      },
+      {
+        x: 0,
+        opacity: 1,
+        rotate: 0,
+        scale: 1,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: row,
+          start: "top 90%",
+          end: "top 40%",
+          scrub: 0.8,
+          refreshPriority,
+          invalidateOnRefresh: true,
+        },
+      }
+    );
+  }
+
+  if (media) {
+    gsap.fromTo(
+      media,
+      { yPercent: -6, scale: 1.08 },
+      {
+        yPercent: 6,
+        scale: 1.02,
+        ease: "none",
+        scrollTrigger: {
+          trigger: row,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+          refreshPriority,
+          invalidateOnRefresh: true,
+        },
+      }
+    );
+  }
+
+  if (copy) {
+    gsap.fromTo(
+      copy,
+      {
+        x: isFromLeft ? 48 : -48,
+        opacity: 0.25,
+      },
+      {
+        x: 0,
+        opacity: 1,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: row,
+          start: "top 85%",
+          end: "top 45%",
+          scrub: 0.8,
+          refreshPriority,
+          invalidateOnRefresh: true,
+        },
+      }
+    );
+  }
+}
+
 export function ScrollShowcase({ looks }: ScrollShowcaseProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const firstSectionRef = useRef<HTMLElement>(null);
   const horizontalWrapperRef = useRef<HTMLDivElement>(null);
   const horizontalTrackRef = useRef<HTMLDivElement>(null);
+  const lastSectionRef = useRef<HTMLElement>(null);
 
-  const firstRows = looks.slice(0, 4);
-  const horizontalLooks = looks.slice(4, 8);
-  const lastRows = looks.slice(8);
+  const firstRows = looks.slice(0, 2);
+  const horizontalLooks = looks.slice(2, 5);
+  const lastRows = looks.slice(5);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const rows = gsap.utils.toArray<HTMLElement>("[data-showcase-row]");
+        const firstSectionRows = firstSectionRef.current
+          ? gsap.utils.toArray<HTMLElement>(
+              "[data-showcase-row]",
+              firstSectionRef.current
+            )
+          : [];
 
-        rows.forEach((row, index) => {
-          const isFromLeft = index % 2 === 0;
-          const card = row.querySelector<HTMLElement>("[data-showcase-card]");
-          const media = row.querySelector<HTMLElement>("[data-showcase-media]");
-          const copy = row.querySelector<HTMLElement>("[data-showcase-copy]");
-
-          if (card) {
-            gsap.fromTo(
-              card,
-              {
-                x: isFromLeft ? -90 : 90,
-                opacity: 0.2,
-                rotate: isFromLeft ? -3 : 3,
-                scale: 0.94,
-              },
-              {
-                x: 0,
-                opacity: 1,
-                rotate: 0,
-                scale: 1,
-                ease: "power2.out",
-                scrollTrigger: {
-                  trigger: row,
-                  start: "top 90%",
-                  end: "top 40%",
-                  scrub: 0.8,
-                },
-              }
-            );
-          }
-
-          if (media) {
-            gsap.fromTo(
-              media,
-              { yPercent: -6, scale: 1.08 },
-              {
-                yPercent: 6,
-                scale: 1.02,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: row,
-                  start: "top bottom",
-                  end: "bottom top",
-                  scrub: true,
-                },
-              }
-            );
-          }
-
-          if (copy) {
-            gsap.fromTo(
-              copy,
-              {
-                x: isFromLeft ? 48 : -48,
-                opacity: 0.25,
-              },
-              {
-                x: 0,
-                opacity: 1,
-                ease: "power2.out",
-                scrollTrigger: {
-                  trigger: row,
-                  start: "top 85%",
-                  end: "top 45%",
-                  scrub: 0.8,
-                },
-              }
-            );
-          }
+        firstSectionRows.forEach((row, index) => {
+          animateShowcaseRow(row, index, 2);
         });
 
         const wrapper = horizontalWrapperRef.current;
@@ -183,11 +204,26 @@ export function ScrollShowcase({ looks }: ScrollShowcaseProps) {
               scrub: 1,
               start: "top 110px",
               end: () => `+=${Math.max(getDistance(), 400)}`,
+              refreshPriority: 1,
               invalidateOnRefresh: true,
               anticipatePin: 1,
             },
           });
         }
+
+        const lastSectionRows = lastSectionRef.current
+          ? gsap.utils.toArray<HTMLElement>(
+              "[data-showcase-row]",
+              lastSectionRef.current
+            )
+          : [];
+
+        lastSectionRows.forEach((row, index) => {
+          animateShowcaseRow(row, index + firstRows.length, 0);
+        });
+
+        ScrollTrigger.sort();
+        ScrollTrigger.refresh();
       });
 
       return () => mm.revert();
@@ -198,6 +234,7 @@ export function ScrollShowcase({ looks }: ScrollShowcaseProps) {
   return (
     <div ref={containerRef} className="pb-20 sm:pb-28">
       <section
+        ref={firstSectionRef}
         aria-label="Vitrine des créations Artélia — partie 1"
         className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-16 space-y-16 sm:space-y-24 overflow-hidden"
       >
@@ -267,6 +304,7 @@ export function ScrollShowcase({ looks }: ScrollShowcaseProps) {
       )}
 
       <section
+        ref={lastSectionRef}
         aria-label="Vitrine des créations Artélia — partie 2"
         className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-16 space-y-16 sm:space-y-24 overflow-hidden"
       >

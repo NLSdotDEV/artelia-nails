@@ -22,6 +22,7 @@ Before touching `entities/`, `services/`, `views/*/services/`, or `app/api/`, ve
 
 ## Step 2: Define & Register MikroORM Entities (`entities/`)
 
+Keep all entity names, table/column names, service functions, JSON keys, and comments in **English** (only user-facing error/validation messages displayed in the UI should be in **French**).
 Use MikroORM's Turbopack-safe `defineEntity` + `p` property builder in `entities/<name>.entity.ts`:
 
 ```ts

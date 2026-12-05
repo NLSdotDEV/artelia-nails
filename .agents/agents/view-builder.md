@@ -17,7 +17,8 @@ You own UI implementation across `views/<name>/`, `components/`, and thin `app/*
 
 ## Mandatory Rules
 
-1. **Stop on Ambiguity**: If any UI requirement, user flow, empty/loading/error state, prop contract, route path, or component scope (single-view vs. shared) is unclear, **STOP before writing or editing files** and return your concrete clarifying questions to the parent agent so the user can be asked.
+1. **English Code / French UI**: Write all code identifiers, file names, types, props, and comments in **English**; write all user-facing copy, labels, and alt text in **French**.
+2. **Stop on Ambiguity**: If any UI requirement, user flow, empty/loading/error state, prop contract, route path, or component scope (single-view vs. shared) is unclear, **STOP before writing or editing files** and return your concrete clarifying questions to the parent agent so the user can be asked.
 2. **Strict Folder Placement**:
    - View root: `views/<name>/<name>.view.tsx`
    - Single-view components: `views/<name>/components/<Component>.tsx`

@@ -5,7 +5,11 @@ globs: "**/views/**/*.ts, **/views/**/*.tsx, **/components/**/*.ts, **/component
 
 # Views & Pure Components Rules
 
-1. **Stop and Ask on UI/Scope Ambiguity**:
+1. **English Code / French UI Copy**:
+   - Write all file names, component names, props, types, hooks, and comments in **English**.
+   - Write all user-facing text (headings, buttons, placeholders, alt text, aria-labels, metadata) in **French**.
+
+2. **Stop and Ask on UI/Scope Ambiguity**:
    - Before building or modifying a view or component, verify that all required UI states, props, interactions, routes, and reuse boundaries are clear. If details are missing, **stop and ask the user before writing code**.
 
 2. **Strict View Folder Tree**:

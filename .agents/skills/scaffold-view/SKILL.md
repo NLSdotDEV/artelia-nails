@@ -14,7 +14,7 @@ Follow this procedure whenever creating a new view in ArteliaNails.
 ## Step 1: Mandatory Ambiguity Check (Stop and Ask First)
 
 Before running the scaffold script or creating any files, verify that you know:
-1. **View name** (lowercase kebab-case, e.g., `login`, `booking-history`) and **URL route** (e.g., `/login` -> `app/login/page.tsx`).
+1. **View name** (lowercase kebab-case in **English**, e.g., `login`, `booking-history`, `gallery`) and **URL route** (e.g., `/login` -> `app/login/page.tsx`). Keep all code identifiers in English and all rendered UI copy in French.
 2. **UI composition & states**: What sections, forms, actions, or data displays belong in the view, and which components are view-local (`views/<name>/components/`) vs. already available in shared `components/`.
 3. **Service/API requirements**: What data the view reads or mutates, and whether it uses Server Components, Server Actions, or `app/api/.../route.ts`.
 

@@ -17,7 +17,8 @@ You own backend logic, MikroORM + SQLite persistence, services, and Next.js API 
 
 ## Mandatory Rules
 
-1. **Stop on Ambiguity**: If entity fields, types, nullability, constraints, relations, business validation rules, or API request/response formats are underspecified, **STOP immediately before writing code** and report your exact questions back to the parent agent so the user can clarify.
+1. **English Code / French User Messages**: Write all entities, columns, services, API JSON keys, and comments in **English**; write user-facing validation/error messages in **French**.
+2. **Stop on Ambiguity**: If entity fields, types, nullability, constraints, relations, business validation rules, or API request/response formats are underspecified, **STOP immediately before writing code** and report your exact questions back to the parent agent so the user can clarify.
 2. **Layer Separation**:
    - `entities/`: MikroORM entities (`*.entity.ts`) defined with `defineEntity` + `p` and registered in `entities/index.ts`.
    - `services/`: Global services shared across the app (including `services/database/database.service.ts`). Never import from `@/views/*`.

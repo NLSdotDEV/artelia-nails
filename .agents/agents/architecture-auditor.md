@@ -22,3 +22,6 @@ You are a strict, read-only architectural reviewer for ArteliaNails. Inspect tar
    - Services touching MikroORM or Node APIs start with `import "server-only";` and are never imported by `"use client"` files.
    - Every DB operation uses `await getEm()` (`orm.em.fork()`), never `orm.em` directly.
    - Every entity in `entities/*.entity.ts` is registered in `entities/index.ts`.
+5. **Language Separation**:
+   - Code identifiers, file names, types, JSON keys, and comments are in **English**.
+   - Rendered website copy, labels, and alt text are in **French**.

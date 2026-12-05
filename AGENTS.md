@@ -51,7 +51,12 @@ Always stop and ask when any of the following are unclear or underspecified:
 
 Never invent business logic, database columns, or UX flows on assumptions.
 
-## 2. Project Directory & Layer Architecture
+## 2. Language Separation Rule (English Code / French UI)
+
+- **Codebase strictly in English**: All file/folder names, TypeScript types/interfaces, component/function/variable names, comments, docstrings, API JSON keys, and MikroORM entity/column names **MUST be written in English**. Never name components, variables, or services in French.
+- **Website UI strictly in French**: All user-facing website copy, headings, labels, button text, metadata descriptions, alt text, and user-facing validation/error messages **MUST be written in French** (centered on Artélia Nail's Beauty in Daloa, Côte d'Ivoire).
+
+## 3. Project Directory & Layer Architecture
 
 This application uses a strict component-first, modular view architecture on **Next.js (App Router)** with **MikroORM + SQLite**:
 
@@ -72,7 +77,7 @@ This application uses a strict component-first, modular view architecture on **N
   - Database entities (`entities/<name>.entity.ts`) registered in `@/entities/index.ts` and persisted in SQLite via `mikro-orm.config.ts`.
   - Always obtain a request-isolated `EntityManager` via `await getEm()` (`orm.em.fork()`); never use the global `orm.em` directly.
 
-## 3. Workspace Customizations
+## 4. Workspace Customizations
 
 - **Skills (`.agents/skills/`)**: Use `scaffold-view` when creating new views, `manage-component` when creating or promoting components, and `api-and-orm` when adding MikroORM entities, services, or API endpoints.
 - **Subagents (`.agents/agents/`)**: Delegate specialized UI work to `view-builder`, backend/ORM work to `backend-service-architect`, and structural compliance checks to `architecture-auditor`.
