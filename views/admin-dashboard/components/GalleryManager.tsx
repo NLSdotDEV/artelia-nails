@@ -23,7 +23,6 @@ interface GalleryFormState {
   description: string;
   imageUrl: string;
   altText: string;
-  sortOrder: number;
 }
 
 const EMPTY_FORM: GalleryFormState = {
@@ -32,7 +31,6 @@ const EMPTY_FORM: GalleryFormState = {
   description: "",
   imageUrl: "",
   altText: "",
-  sortOrder: 0,
 };
 
 export function GalleryManager({ initialItems }: GalleryManagerProps) {
@@ -40,10 +38,7 @@ export function GalleryManager({ initialItems }: GalleryManagerProps) {
   const [items, setItems] = useState<GalleryRecord[]>(initialItems);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [togglingId, setTogglingId] = useState<number | null>(null);
-  const [form, setForm] = useState<GalleryFormState>({
-    ...EMPTY_FORM,
-    sortOrder: initialItems.length + 1,
-  });
+  const [form, setForm] = useState<GalleryFormState>(EMPTY_FORM);
   const [isSaving, setIsSaving] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
 
@@ -55,14 +50,13 @@ export function GalleryManager({ initialItems }: GalleryManagerProps) {
       description: item.description,
       imageUrl: item.imageUrl,
       altText: item.altText,
-      sortOrder: item.sortOrder,
     });
     setFeedback(null);
   }
 
   function resetForm() {
     setEditingId(null);
-    setForm({ ...EMPTY_FORM, sortOrder: items.length + 1 });
+    setForm(EMPTY_FORM);
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -222,34 +216,17 @@ export function GalleryManager({ initialItems }: GalleryManagerProps) {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1.5">
-                <Label htmlFor="gallery-category">Catégorie</Label>
-                <Input
-                  id="gallery-category"
-                  required
-                  placeholder="Ex : Haute Couture"
-                  value={form.category}
-                  onChange={(e) =>
-                    setForm((prev) => ({ ...prev, category: e.target.value }))
-                  }
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="gallery-order">Ordre d&apos;affichage</Label>
-                <Input
-                  id="gallery-order"
-                  type="number"
-                  value={form.sortOrder}
-                  onChange={(e) =>
-                    setForm((prev) => ({
-                      ...prev,
-                      sortOrder: Number(e.target.value),
-                    }))
-                  }
-                />
-              </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="gallery-category">Catégorie</Label>
+              <Input
+                id="gallery-category"
+                required
+                placeholder="Ex : Haute Couture"
+                value={form.category}
+                onChange={(e) =>
+                  setForm((prev) => ({ ...prev, category: e.target.value }))
+                }
+              />
             </div>
 
             <div className="space-y-1.5">
@@ -310,7 +287,7 @@ export function GalleryManager({ initialItems }: GalleryManagerProps) {
                 )}
               />
               <Badge className="absolute top-2.5 left-2.5 bg-white/90 text-bordeaux border-0 text-[10px] font-bold">
-                #{item.sortOrder} • {item.category}
+                {item.category}
               </Badge>
               <Badge
                 className={cn(
